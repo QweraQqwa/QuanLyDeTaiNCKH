@@ -1,0 +1,95 @@
+﻿@model QLDeTaiNCKH.Models.DeTai
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Đề Tài";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Chỉnh Sửa Đề Tài: @Model.TenDT</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- KHÓA CHÍNH: Phải có để biết đang sửa bản ghi nào -->
+            <input type="hidden" asp-for="MaDT" />
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label asp-for="TenDT" class="form-label fw-bold">Tên Đề Tài <span class="text-danger">*</span></label>
+                    <input asp-for="TenDT" class="form-control" />
+                    <span asp-validation-for="TenDT" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="KinhPhi" class="form-label fw-bold">Kinh Phí (VNĐ)</label>
+                    <input asp-for="KinhPhi" class="form-control" type="number" step="1000" />
+                    <span asp-validation-for="KinhPhi" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="MaLV" class="form-label fw-bold">Lĩnh Vực <span class="text-danger">*</span></label>
+                    <select asp-for="MaLV" class="form-select" asp-items="ViewBag.MaLV">
+                        <option value="">-- Chọn Lĩnh Vực --</option>
+                    </select>
+                    <span asp-validation-for="MaLV" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="MaDot" class="form-label fw-bold">Đợt Đăng Ký <span class="text-danger">*</span></label>
+                    <select asp-for="MaDot" class="form-select" asp-items="ViewBag.MaDot">
+                        <option value="">-- Chọn Đợt Đăng Ký --</option>
+                    </select>
+                    <span asp-validation-for="MaDot" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ChuNhiem" class="form-label fw-bold">Chủ Nhiệm Đề Tài</label>
+                    <input asp-for="ChuNhiem" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Khoa" class="form-label fw-bold">Khoa / Bộ Môn</label>
+                    <input asp-for="Khoa" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MucTieu" class="form-label fw-bold">Mục Tiêu Nghiên Cứu</label>
+                <textarea asp-for="MucTieu" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="NgayBatDau" class="form-label fw-bold">Ngày Bắt Đầu</label>
+                    <input asp-for="NgayBatDau" class="form-control" type="date" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="NgayKetThuc" class="form-label fw-bold">Ngày Kết Thúc</label>
+                    <input asp-for="NgayKetThuc" class="form-control" type="date" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="TrangThai" class="form-label fw-bold">Trạng Thái</label>
+                    <select asp-for="TrangThai" class="form-select" asp-items="Html.GetEnumSelectList<QLDeTaiNCKH.Models.TrangThaiDeTai>()">
+                    </select>
+                    <span asp-validation-for="TrangThai" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 border-top pt-3">
+                <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Lưu Thay Đổi</button>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
